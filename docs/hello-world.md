@@ -96,6 +96,20 @@ This tutorial will use a standard command and data handling
 topology. A single `HiComponent` component instance called
 `hiCmpntInstance` will be added to the standard topology.
 
+#### Subtopology
+
+A subtopology is a reusable group of component instances and their
+connections, defined once and imported into a larger topology.
+F´ provides standard subtopologies (for instance, for command and data handling),
+so a deployment's topology can import them rather than instantiating and connecting
+each component by hand.
+
+The deployment created in this tutorial imports four standard
+subtopologies: `CdhCore`, `ComCcsds`, `DataProducts` and `FileHandling`.
+Together they make up the standard stack that enables ground control and
+data collection. You will only add a single `HiComponent` instance
+yourself.
+
 >[!NOTE]
 > For more information on F Prime Terminology, we recommend
 > looking through our
@@ -559,6 +573,7 @@ following command. It will ask for some input. Respond with the
 answers shown. For all further questions, select the default response
 by hitting `<ENTER>`
 
+
 ```shell
 % cd ../..
 # From: hello-project/HiNamespace/
@@ -591,6 +606,11 @@ FirstDeploymentTopologyDefs.hpp
 instances.fpp
 topology.fpp
 ```
+
+> [!NOTE]
+> The `deployment topology` block in `Top/topology.fpp` starts with
+> `import` lines such as `import CdhCore.Subtopology`. These import F´'s standard
+> subtopologies. You do not need to modify them.
 
 
 ### 3b. Add an Instance of HiComponent to FirstDeployment
