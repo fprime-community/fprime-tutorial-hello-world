@@ -96,7 +96,7 @@ This tutorial will use a standard command and data handling
 topology. A single `HiComponent` component instance called
 `hiCmpntInstance` will be added to the standard topology.
 
-#### Subtopology
+##### Subtopology
 
 A subtopology is a reusable group of component instances and their
 connections, defined once and imported into a larger topology.
@@ -609,8 +609,9 @@ topology.fpp
 
 > [!NOTE]
 > The `deployment topology` block in `Top/topology.fpp` starts with
-> `import` lines such as `import CdhCore.Subtopology`. These import F´'s standard
-> subtopologies. You do not need to modify them.
+> `import` lines such as `import CdhCore.Subtopology`.
+> These import [F´'s standard subtopologies](https://fprime.jpl.nasa.gov/latest/docs/user-manual/design-patterns/subtopologies/).
+> You do not need to modify them.
 
 
 ### 3b. Add an Instance of HiComponent to FirstDeployment
