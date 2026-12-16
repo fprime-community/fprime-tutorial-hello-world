@@ -64,9 +64,25 @@ jobs:
         run: fprime-util generate 2>&1 | output-cleaner
         shell: bash
       - name: "Build"
+        id: build
         working-directory: HiNamespace/FirstDeployment
         run: fprime-util build -j8 2>&1 | output-cleaner
         shell: bash
+      # F´ component checklist 5.2: the F´ components this topology instantiates were built into a
+      # deployment. Recorded for the exact F´ commit a dispatcher asked for; the nasa/fprime
+      # external-CI orchestrator relays the record to that commit's checklists.
+      - name: "Checklist evidence (deployment)"
+        if: always() && github.event_name == 'workflow_dispatch'
+        uses: nasa/fprime-actions/checklist-evidence@devel
+        with:
+          kind: deployment
+          status: ${{ steps.build.outcome }}
+          project: lib/fprime
+          root: "."
+          name: FirstDeployment
+          platform: Linux
+          topology: HiNamespace.FirstDeployment
+          commit: ${{ inputs.fprime_ref }}
       - name: "Upload build artifacts"
         if: always()
         uses: actions/upload-artifact@v4
